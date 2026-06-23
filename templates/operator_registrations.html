@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Pendaftaran Siswa{% endblock %}
+{% block page_title %}Pendaftaran Siswa{% endblock %}
+{% block page_description %}Catat dan kelola pendaftaran siswa baru dengan mudah.{% endblock %}
+
+{% block content %}
+  <section class="table-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Form Pendaftaran</h3>
+        <p>Isi informasi siswa baru untuk disimpan ke sistem.</p>
+      </div>
+    </div>
+    <form method="post" class="registration-form">
+      <div class="form-grid">
+        <label>
+          NISN
+          <input type="text" name="nisn" placeholder="NISN siswa" required />
+        </label>
+        <label>
+          Nama Lengkap
+          <input type="text" name="full_name" placeholder="Nama siswa" required />
+        </label>
+        <label>
+          Tanggal Lahir
+          <input type="date" name="birth_date" />
+        </label>
+        <label>
+          Jenis Kelamin
+          <select name="gender">
+            <option value="">Pilih</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+        </label>
+        <label>
+          Kelas
+          <select name="class_id">
+            <option value="">Pilih kelas</option>
+            {% for class in classes %}
+              <option value="{{ class['id'] }}">{{ class['name'] }} - Kelas {{ class['grade'] }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Nomor Telepon
+          <input type="text" name="phone" placeholder="0812xxxxxxx" />
+        </label>
+      </div>
+      <label>
+        Alamat
+        <textarea name="address" rows="3" placeholder="Alamat siswa"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary">Simpan Pendaftaran</button>
+    </form>
+  </section>
+
+  <section class="table-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Riwayat Pendaftaran</h3>
+        <p>10 pendaftaran siswa terbaru yang telah dicatat.</p>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>NISN</th>
+            <th>Kelas</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ student['full_name'] }}</td>
+            <td>{{ student['nisn'] }}</td>
+            <td>{{ student['class_id'] or '-' }}</td>
+            <td>{{ student['status'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

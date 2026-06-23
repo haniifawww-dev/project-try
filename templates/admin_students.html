@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Data Siswa Admin{% endblock %}
+{% block page_title %}Data Siswa{% endblock %}
+{% block page_description %}Kelola pencatatan siswa dan cek data siswa dengan akses admin.{% endblock %}
+
+{% block content %}
+  <section class="table-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Daftar Siswa (Admin)</h3>
+        <p>Semua siswa terekam dalam sistem untuk pengelolaan lebih lanjut.</p>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>NISN</th>
+            <th>Kelas</th>
+            <th>Orang Tua</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ student['full_name'] }}</td>
+            <td>{{ student['nisn'] }}</td>
+            <td>{{ student['class_name'] or '-' }}</td>
+            <td>{{ student['parent_name'] or '-' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

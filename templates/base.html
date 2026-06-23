@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Dashboard Sekolah{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WS</div>
+        <div>
+          <h1>WebSekolah</h1>
+          <p>Manajemen Sekolah</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        {% if session.get('role') == 'admin' %}
+          <a class="active" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('admin_students') }}">Siswa</a>
+          <a href="{{ url_for('admin_teachers') }}">Guru</a>
+        {% elif session.get('role') == 'operator' %}
+          <a class="active" href="{{ url_for('operator_dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('operator_registrations') }}">Pendaftaran</a>
+          <a href="{{ url_for('operator_students') }}">Siswa</a>
+          <a href="{{ url_for('operator_teachers') }}">Guru</a>
+        {% endif %}
+      </nav>
+      <div class="sidebar-footer">
+        <p>Role: {{ session.get('role', 'Guest') | capitalize }}</p>
+        <p><a class="sidebar-link" href="{{ url_for('logout') }}">Keluar</a></p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>{% block page_title %}Panel Admin{% endblock %}</h2>
+          <p>{% block page_description %}Kelola data sekolah dengan cepat dan aman.{% endblock %}</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary">Bantuan</button>
+          <div class="profile">
+            <span>{{ session.get('user', 'Pengguna') }}</span>
+            <div class="avatar">{{ session.get('user', 'U')[0] if session.get('user') else 'U' }}</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-list">
+              {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+</body>
+</html>

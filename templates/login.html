@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - WebSekolah</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-title">
+      <div class="brand-logo">WS</div>
+      <div>
+        <h1>Login</h1>
+        <p>Masuk sebagai Admin atau Operator Sekolah</p>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" class="login-form">
+      <label>
+        Username
+        <input type="text" name="username" placeholder="admin atau operator" required />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" placeholder="password" required />
+      </label>
+      <button type="submit" class="btn btn-primary">Masuk</button>
+      <p class="login-note">Contoh: admin/admin123 atau operator/operator123</p>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Operator Sekolah{% endblock %}
+{% block page_title %}Operator Sekolah{% endblock %}
+{% block page_description %}Kelola pendaftaran dan pencatatan siswa serta guru untuk operasional sekolah.{% endblock %}
+
+{% block content %}
+  <section class="content-cards">
+    <article class="card card-overview">
+      <div>
+        <p>Total Siswa</p>
+        <h3>{{ student_count }}</h3>
+      </div>
+      <div class="card-note">Siswa terdaftar</div>
+    </article>
+    <article class="card card-overview">
+      <div>
+        <p>Total Guru</p>
+        <h3>{{ teacher_count }}</h3>
+      </div>
+      <div class="card-note">Guru aktif dan terdata</div>
+    </article>
+  </section>
+
+  <section class="table-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Daftar Siswa Terbaru</h3>
+        <p>Catatan pendaftaran terbaru untuk diproses oleh operator sekolah.</p>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>NISN</th>
+            <th>Kelas</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in recent_students %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ student['full_name'] }}</td>
+            <td>{{ student['nisn'] }}</td>
+            <td>{{ student['class_id'] or '-' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="warning-box">
+    <div class="warning-icon">!</div>
+    <div>
+      <h4>Catatan Operator</h4>
+      <p>Pastikan semua pendaftaran baru diperiksa dan validasi dokumen siswa serta guru dipantau setiap hari.</p>
+    </div>
+  </section>
+{% endblock %}

@@ -1,8 +1,9 @@
 -- Seed data untuk database aplikasi manajemen sekolah
 
-INSERT INTO users (username, password_hash, full_name, role, email)
+INSERT INTO users (username, password, full_name, role, email)
 VALUES
-  ('admin', 'pbkdf2_sha256$29000$ZHVtbXlfc2FsdA$RkFrZVByb3RvdHlwZWRCYXNlNjQ=', 'Administrator Sekolah', 'admin', 'admin@sekolah.id');
+  ('admin', 'admin123', 'Administrator Sekolah', 'admin', 'admin@sekolah.id'),
+  ('operator', 'operator123', 'Operator Sekolah', 'operator', 'operator@sekolah.id');
 
 INSERT INTO teachers (nik, full_name, email, subject, phone)
 VALUES

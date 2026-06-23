@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block page_description %}Lihat ringkasan data dan kelola siswa/guru secara menyeluruh.{% endblock %}
+
+{% block content %}
+  <section class="content-cards">
+    <article class="card card-overview">
+      <div>
+        <p>Total Siswa</p>
+        <h3>{{ student_count }}</h3>
+      </div>
+      <div class="card-note">Data semua siswa aktif</div>
+    </article>
+    <article class="card card-overview">
+      <div>
+        <p>Total Guru</p>
+        <h3>{{ teacher_count }}</h3>
+      </div>
+      <div class="card-note">Jumlah guru terdaftar</div>
+    </article>
+    <article class="card card-overview">
+      <div>
+        <p>Registrasi</p>
+        <h3>{{ registration_count }}</h3>
+      </div>
+      <div class="card-note">Siswa aktif dalam sistem</div>
+    </article>
+  </section>
+
+  <section class="table-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Checklist Kelengkapan Data</h3>
+        <p>Pastikan semua proses pendaftaran dan dokumentasi berjalan sesuai rencana.</p>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item Kelengkapan</th>
+            <th>Status</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in checklist_items %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item['name'] }}</td>
+            <td><span class="status {{ item['status'] | lower | replace(' ', '-') }}">{{ item['status'] }}</span></td>
+            <td>{{ item['note'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="warning-box">
+    <div class="warning-icon">!</div>
+    <div>
+      <h4>Perhatian</h4>
+      <p>Admin harus memverifikasi data operator dan memastikan pendaftaran siswa baru masuk ke dalam sistem.</p>
+    </div>
+  </section>
+{% endblock %}
