@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Manajemen Web Sekolah</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WS</div>
+        <div>
+          <h1>WebSekolah</h1>
+          <p>Admin Panel</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#">Data Siswa</a>
+        <a href="#">Data Guru</a>
+        <a href="#">Nilai & Raport</a>
+        <a href="#">Pengumuman</a>
+        <a href="#">Pengaturan</a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Versi 1.0</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Dashboard</h2>
+          <p>Ringkasan status data sekolah</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary">Bantuan</button>
+          <div class="profile">
+            <span>Admin</span>
+            <div class="avatar">A</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-cards">
+        <article class="card card-overview">
+          <div>
+            <p>Total Siswa</p>
+            <h3>1.248</h3>
+          </div>
+          <div class="card-note">Terbaru: 12 pendaftar</div>
+        </article>
+        <article class="card card-overview">
+          <div>
+            <p>Lengkap Dokumen</p>
+            <h3>89%</h3>
+          </div>
+          <div class="card-note">Prioritas data masuk</div>
+        </article>
+        <article class="card card-overview">
+          <div>
+            <p>Logistik</p>
+            <h3>24 item</h3>
+          </div>
+          <div class="card-note">Perlu pemeriksaan</div>
+        </article>
+      </section>
+
+      <section class="table-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Checklist Kelengkapan Data</h3>
+            <p>Pastikan semua dokumen dan informasi sudah terisi.</p>
+          </div>
+          <button class="btn btn-primary">Update Status</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item Kelengkapan</th>
+                <th>Status</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Data siswa lengkap</td>
+                <td><span class="status complete">Selesai</span></td>
+                <td>312/350 terverifikasi</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Data orang tua</td>
+                <td><span class="status warning">Dalam Proses</span></td>
+                <td>24 data belum terisi</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Riwayat kesehatan</td>
+                <td><span class="status incomplete">Belum Lengkap</span></td>
+                <td>17 siswa perlu update</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Foto dan dokumen</td>
+                <td><span class="status complete">Selesai</span></td>
+                <td>100% upload berhasil</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Ijazah dan rapor</td>
+                <td><span class="status warning">Dalam Proses</span></td>
+                <td>30 file masih ditinjau</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="warning-box">
+        <div class="warning-icon">!</div>
+        <div>
+          <h4>Perhatian</h4>
+          <p>Beberapa data masih belum lengkap dan perlu ditindaklanjuti sebelum akhir semester. Pastikan semua formulir dan lampiran siswa ter-update.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
